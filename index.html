@@ -1,25 +1,21 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>NETRA</title>
-
-    <!-- CSS -->
-    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- HEADER -->
+    <!-- Header -->
     <header class="topbar">
 
         <div class="brand">
             <div class="brand-logo">N</div>
-
             <div>
                 <h1>NETRA</h1>
                 <p>ROBOT MISSION CONTROL</p>
@@ -36,9 +32,7 @@
         <div class="header-right">
             <span class="online-dot"></span>
             <span>SYSTEM ONLINE</span>
-
             <strong id="clock">--:--:--</strong>
-
             <button id="dispatch-open" type="button">
                 + Dispatch Mission
             </button>
@@ -46,11 +40,9 @@
 
     </header>
 
-
-    <!-- MAIN CONTENT -->
     <main class="page">
 
-        <!-- DASHBOARD STATISTICS -->
+        <!-- KPI Cards -->
         <section class="kpi-grid" aria-label="Dashboard key performance indicators">
 
             <article class="kpi-card">
@@ -79,8 +71,7 @@
 
         </section>
 
-
-        <!-- FLEET OVERVIEW -->
+        <!-- Fleet Overview -->
         <section id="dashboard" class="section-heading">
 
             <div>
@@ -88,14 +79,11 @@
                 <p>Monitor all campus rover activities.</p>
             </div>
 
-            <span class="live-tag">
-                ● LIVE MONITORING
-            </span>
+            <span class="live-tag">● LIVE MONITORING</span>
 
         </section>
 
-
-        <!-- FLEET MANAGEMENT -->
+        <!-- Fleet Management -->
         <section class="panel" id="fleet">
 
             <div class="panel-title">
@@ -114,7 +102,6 @@
 
             </div>
 
-
             <div class="table-container">
 
                 <table>
@@ -131,8 +118,7 @@
                         </tr>
                     </thead>
 
-                    <tbody id="fleet-body">
-                    </tbody>
+                    <tbody id="fleet-body"></tbody>
 
                 </table>
 
@@ -144,8 +130,7 @@
 
         </section>
 
-
-        <!-- ROVER MEDIA -->
+        <!-- Rover Media -->
         <section class="panel rover-media" id="rover-media">
 
             <div class="panel-title">
@@ -157,25 +142,27 @@
 
             </div>
 
-
             <div class="media-container">
 
-                <!-- ROVER IMAGE -->
+                <!-- Rover Image -->
                 <div class="media-card">
 
                     <img
                         src="./roverimage.jpg"
                         alt="NETRA Campus Rover"
+                        class="rover-image"
                     >
 
                 </div>
 
-
-                <!-- ROVER VIDEO -->
+                <!-- Rover Video -->
                 <div class="media-card">
 
-                    <video controls poster="./roverimage.jpg">
-
+                    <video
+                        controls
+                        preload="metadata"
+                        class="rover-video"
+                    >
                         <source
                             src="./rovervideo.mp4"
                             type="video/mp4"
@@ -193,10 +180,9 @@
 
     </main>
 
-
-    <!-- JAVASCRIPT -->
-    <script src="./script.js"></script>
+    <!-- JavaScript -->
+    <script src="script.js"></script>
 
 </body>
+
 </html>
-```
