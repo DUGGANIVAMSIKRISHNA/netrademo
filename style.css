@@ -1,11 +1,13 @@
 /* ================= PART 2: GLOBAL RESET ================= */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-/* Smooth navigation scrolling (Part 2 PDF rule). */
+/* Smooth navigation scrolling */
+
 html {
     scroll-behavior: smooth;
 }
@@ -15,6 +17,7 @@ button, input, select {
 }
 
 /* Base page theme */
+
 body {
     background: #08111f;
     color: #edf4ff;
@@ -22,7 +25,9 @@ body {
     min-height: 100vh;
 }
 
+
 /* ================= PART 2: HEADER STYLING ================= */
+
 .topbar {
     background: #111f34;
     min-height: 82px;
@@ -108,19 +113,20 @@ button:hover {
     background: #1765c3;
 }
 
+
 /* ================= PART 3: MAIN PAGE ================= */
-/* Adds space between the header and all dashboard content. */
+
 .page {
     padding: 35px 5%;
 }
 
-/* Gives descriptions in the main area a soft blue-grey color. */
 .page p {
     color: #91a8c5;
 }
 
+
 /* ================= PART 3: KPI CARDS ================= */
-/* display: grid creates the layout; repeat(4, 1fr) makes four equal columns. */
+
 .kpi-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -128,26 +134,22 @@ button:hover {
     margin-bottom: 30px;
 }
 
-/* Shared rule: applies to KPI cards now and to panels added in Part 4. */
 .kpi-card, .panel {
     background: #14243a;
     border: 1px solid #2a4262;
     border-radius: 12px;
 }
 
-/* Space inside a card and a smooth transition when it is hovered. */
 .kpi-card {
     padding: 22px;
     transition: 0.2s;
 }
 
-/* Lifts the card 3 pixels when the mouse points at it. */
 .kpi-card:hover {
     border-color: #438cff;
     transform: translateY(-3px);
 }
 
-/* Small uppercase KPI label. */
 .kpi-card span {
     color: #91a8c5;
     font-size: 10px;
@@ -155,14 +157,12 @@ button:hover {
     font-weight: bold;
 }
 
-/* Large KPI number, which JavaScript will update in later parts. */
 .kpi-card h2 {
     color: #54a5ff;
     font-size: 29px;
     margin: 14px 0 8px;
 }
 
-/* Small description below the number. */
 .kpi-card p {
     color: #91a8c5;
     font-size: 12px;
@@ -170,7 +170,7 @@ button:hover {
 
 
 /* ================= PART 4: SECTION HEADING ================= */
-/* Arranges the title on the left and live indicator on the right. */
+
 .section-heading {
     display: flex;
     justify-content: space-between;
@@ -196,8 +196,9 @@ button:hover {
     white-space: nowrap;
 }
 
+
 /* ================= PART 4: COMMON PANEL STYLING ================= */
-/* Background, border and radius are already defined in Part 3. */
+
 .panel {
     padding: 22px;
     margin-bottom: 20px;
@@ -222,7 +223,9 @@ button:hover {
     font-size: 12px;
 }
 
+
 /* ================= PART 4: SEARCH AND TABLE ================= */
+
 #rover-search, .metric-heading select {
     background: #0b1627;
     border: 1px solid #2a4262;
@@ -231,7 +234,6 @@ button:hover {
     border-radius: 7px;
 }
 
-/* Allows wide tables to scroll within the panel. */
 .table-container {
     width: 100%;
     overflow-x: auto;
@@ -260,7 +262,6 @@ td {
     color: #dce8f8;
 }
 
-/* Row hover and example selected-row styling. */
 tbody tr {
     cursor: pointer;
 }
@@ -283,40 +284,82 @@ tbody td:nth-child(3) {
     color: #91a8c5;
     font-size: 12px;
     margin-top: 12px;
-}/* NETRA Rover Media */
-
-.rover-media {
-    margin-top: 30px;
-    padding: 20px;
 }
 
-.rover-media h2 {
-    margin-bottom: 20px;
+
+/* ================= ROVER MEDIA SECTION ================= */
+
+.rover-media {
+    margin-top: 25px;
 }
 
 .media-container {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
 }
 
 .media-card {
-    padding: 20px;
-    border-radius: 12px;
-    background: #111c2d;
-    border: 1px solid #26364d;
+    width: 100%;
+    overflow: hidden;
+    background: #0b1627;
+    border: 1px solid #2a4262;
+    border-radius: 10px;
 }
 
 .media-card img,
 .media-card video {
+    display: block;
     width: 100%;
-    max-height: 350px;
+    height: 380px;
     object-fit: contain;
-    border-radius: 8px;
+    background: #08111f;
+}
+
+
+/* ================= RESPONSIVE DESIGN ================= */
+
+@media (max-width: 1100px) {
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
 }
 
 @media (max-width: 768px) {
+
     .media-container {
         grid-template-columns: 1fr;
     }
+
+    nav {
+        flex-wrap: wrap;
+    }
+
+    .header-right {
+        flex-wrap: wrap;
+    }
+
+    .section-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .kpi-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .page {
+        padding: 20px 4%;
+    }
+
 }
